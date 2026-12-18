@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casse-briques-v1';
+const CACHE_NAME = 'casse-briques-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -27,8 +27,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Stratégie Network-First pour les pages HTML : récupère toujours tes futures
-  // mises à jour GitHub quand tu es en ligne, tout en restant 100 % jouable hors-ligne.
   if (event.request.mode === 'navigate' || event.request.url.endsWith('.html')) {
     event.respondWith(
       fetch(event.request)
@@ -42,7 +40,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stratégie Cache-First pour les icônes et le manifeste
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
